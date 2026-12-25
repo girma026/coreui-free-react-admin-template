@@ -1,0 +1,147 @@
+.management-modern {
+    min-height: 100%;
+}
+
+.management-modern .premium-card {
+    overflow: visible;
+}
+
+.management-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.management-summary.report-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.management-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 82px;
+    padding: 0.9rem 1rem;
+    border: 1px solid #edf1f5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgba(23, 40, 62, 0.04);
+}
+
+.management-summary-card .summary-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 13px;
+}
+
+.management-summary-card.primary .summary-icon {
+    color: #4f63df;
+    background: #edf1ff;
+}
+
+.management-summary-card.success .summary-icon {
+    color: #179a70;
+    background: #e8f7f1;
+}
+
+.management-summary-card.warning .summary-icon {
+    color: #d68b20;
+    background: #fff3df;
+}
+
+.management-summary-card strong {
+    display: block;
+    color: #263447;
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.management-summary-card small {
+    display: block;
+    margin-top: 0.35rem;
+    color: #8993a2;
+    font-size: 0.75rem;
+}
+
+.management-modern .premium-header-refined {
+    position: sticky;
+    z-index: 20;
+    top: 64px;
+    border-radius: 20px 20px 0 0;
+}
+
+.management-modern .premium-table tbody tr {
+    border-bottom: 1px solid #f0f3f6;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.management-modern .premium-table tbody tr:hover {
+    background: #fbfcfd;
+    box-shadow: none;
+    transform: none;
+}
+
+.management-modern .premium-table td {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.management-modern .action-button-group .btn-action,
+.management-modern .action-button-group button,
+.management-modern .action-button-group .btn {
+    transition: 0.18s ease;
+}
+
+.management-modern .action-button-group button:hover,
+.management-modern .action-button-group .btn:hover {
+    transform: translateY(-2px);
+}
+
+.management-modern .refined-search-container {
+    background: #f7f9fa;
+}
+
+.management-modern .report-toolbar,
+.management-modern .report-action-bar {
+    border: 1px solid #edf1f5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgba(23, 40, 62, 0.04);
+}
+
+.management-modern .printable-report {
+    border: 1px solid #edf1f5;
+    border-radius: 20px;
+}
+
+@media (max-width: 991.98px) {
+    .management-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .management-modern .premium-header-refined {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .management-summary {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .management-summary-card {
+        min-height: 72px;
+    }
+}
+
+@media print {
+    .management-modern .no-print {
+        display: none !important;
+    }
+}

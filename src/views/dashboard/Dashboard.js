@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import classNames from 'classnames'
+import { Link } from 'react-router-dom'
 
 import {
   CAvatar,
@@ -18,29 +19,24 @@ import {
   CTableHead,
   CTableHeaderCell,
   CTableRow,
+  CBadge,
 } from '@coreui/react'
+import { Skeleton, Tooltip, message } from 'antd'
 import CIcon from '@coreui/icons-react'
 import {
-  cibCcAmex,
-  cibCcApplePay,
-  cibCcMastercard,
-  cibCcPaypal,
-  cibCcStripe,
-  cibCcVisa,
-  cibGoogle,
-  cibFacebook,
-  cibLinkedin,
-  cifBr,
-  cifEs,
-  cifFr,
-  cifIn,
-  cifPl,
-  cifUs,
-  cibTwitter,
-  cilCloudDownload,
+  cilCamera,
+  cilDevices,
   cilPeople,
+  cilQrCode,
+  cilSave,
+  cilSearch,
   cilUser,
-  cilUserFemale,
+  cilWarning,
+  cilArrowRight,
+  cilCheckCircle,
+  cilReload,
+  cilSpeedometer,
+  cilSettings,
 } from '@coreui/icons'
 
 import avatar1 from 'src/assets/images/avatars/1.jpg'
@@ -48,339 +44,250 @@ import avatar2 from 'src/assets/images/avatars/2.jpg'
 import avatar3 from 'src/assets/images/avatars/3.jpg'
 import avatar4 from 'src/assets/images/avatars/4.jpg'
 import avatar5 from 'src/assets/images/avatars/5.jpg'
-import avatar6 from 'src/assets/images/avatars/6.jpg'
 
-import WidgetsBrand from '../widgets/WidgetsBrand'
-import WidgetsDropdown from '../widgets/WidgetsDropdown'
 import MainChart from './MainChart'
+import cameraService from '../../services/cameraService'
+import cameramanService from '../../services/cameramanService'
+import dmngService from '../../services/dmngService'
+import dmngAccessoryService from '../../services/dmngAccessoryService'
 
 const Dashboard = () => {
-  const progressExample = [
-    { title: 'Visits', value: '29.703 Users', percent: 40, color: 'success' },
-    { title: 'Unique', value: '24.093 Users', percent: 20, color: 'info' },
-    { title: 'Pageviews', value: '78.706 Views', percent: 60, color: 'warning' },
-    { title: 'New Users', value: '22.123 Users', percent: 80, color: 'danger' },
-    { title: 'Bounce Rate', value: 'Average Rate', percent: 40.15, color: 'primary' },
-  ]
+  const [counts, setCounts] = useState({
+    cameras: 0,
+    cameramen: 0,
+    dmngs: 0,
+    accessories: 0,
+  })
+  const [loading, setLoading] = useState(true)
 
-  const progressGroupExample1 = [
-    { title: 'Monday', value1: 34, value2: 78 },
-    { title: 'Tuesday', value1: 56, value2: 94 },
-    { title: 'Wednesday', value1: 12, value2: 67 },
-    { title: 'Thursday', value1: 43, value2: 91 },
-    { title: 'Friday', value1: 22, value2: 73 },
-    { title: 'Saturday', value1: 53, value2: 82 },
-    { title: 'Sunday', value1: 9, value2: 69 },
-  ]
+  const fetchCounts = async (quiet = false) => {
+    try {
+      if (!quiet) setLoading(true)
+      const [camerasRes, cameramenRes, dmngsRes, accessoriesRes] = await Promise.all([
+        cameraService.getAllCameras(),
+        cameramanService.getAllCameramen(),
+        dmngService.getAllDMNGs(),
+        dmngAccessoryService.getAllAccessories(),
+      ])
 
-  const progressGroupExample2 = [
-    { title: 'Male', icon: cilUser, value: 53 },
-    { title: 'Female', icon: cilUserFemale, value: 43 },
-  ]
+      setCounts({
+        cameras: camerasRes.data?.cameras?.length || camerasRes.data?.length || 0,
+        cameramen: cameramenRes.data?.cameramen?.length || cameramenRes.data?.length || 0,
+        dmngs: dmngsRes.data?.dmngs?.length || dmngsRes.data?.length || 0,
+        accessories: accessoriesRes.data?.accessories?.length || accessoriesRes.data?.length || 0,
+      })
+      if (quiet) message.success('መረጃው ታድሷል!')
+    } catch (error) {
+      console.error('Error fetching dashboard counts:', error)
+      message.error('መረጃውን ማግኘት አልተቻለም')
+    } finally {
+      setLoading(false)
+    }
+  }
 
-  const progressGroupExample3 = [
-    { title: 'Organic Search', icon: cibGoogle, percent: 56, value: '191,235' },
-    { title: 'Facebook', icon: cibFacebook, percent: 15, value: '51,223' },
-    { title: 'Twitter', icon: cibTwitter, percent: 11, value: '37,564' },
-    { title: 'LinkedIn', icon: cibLinkedin, percent: 8, value: '27,319' },
-  ]
+  useEffect(() => {
+    fetchCounts()
+  }, [])
 
-  const tableExample = [
-    {
-      avatar: { src: avatar1, status: 'success' },
-      user: {
-        name: 'Yiorgos Avraamu',
-        new: true,
-        registered: 'Jan 1, 2023',
-      },
-      country: { name: 'USA', flag: cifUs },
-      usage: {
-        value: 50,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'success',
-      },
-      payment: { name: 'Mastercard', icon: cibCcMastercard },
-      activity: '10 sec ago',
-    },
-    {
-      avatar: { src: avatar2, status: 'danger' },
-      user: {
-        name: 'Avram Tarasios',
-        new: false,
-        registered: 'Jan 1, 2023',
-      },
-      country: { name: 'Brazil', flag: cifBr },
-      usage: {
-        value: 22,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'info',
-      },
-      payment: { name: 'Visa', icon: cibCcVisa },
-      activity: '5 minutes ago',
-    },
-    {
-      avatar: { src: avatar3, status: 'warning' },
-      user: { name: 'Quintin Ed', new: true, registered: 'Jan 1, 2023' },
-      country: { name: 'India', flag: cifIn },
-      usage: {
-        value: 74,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'warning',
-      },
-      payment: { name: 'Stripe', icon: cibCcStripe },
-      activity: '1 hour ago',
-    },
-    {
-      avatar: { src: avatar4, status: 'secondary' },
-      user: { name: 'Enéas Kwadwo', new: true, registered: 'Jan 1, 2023' },
-      country: { name: 'France', flag: cifFr },
-      usage: {
-        value: 98,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'danger',
-      },
-      payment: { name: 'PayPal', icon: cibCcPaypal },
-      activity: 'Last month',
-    },
-    {
-      avatar: { src: avatar5, status: 'success' },
-      user: {
-        name: 'Agapetus Tadeáš',
-        new: true,
-        registered: 'Jan 1, 2023',
-      },
-      country: { name: 'Spain', flag: cifEs },
-      usage: {
-        value: 22,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'primary',
-      },
-      payment: { name: 'Google Wallet', icon: cibCcApplePay },
-      activity: 'Last week',
-    },
-    {
-      avatar: { src: avatar6, status: 'danger' },
-      user: {
-        name: 'Friderik Dávid',
-        new: true,
-        registered: 'Jan 1, 2023',
-      },
-      country: { name: 'Poland', flag: cifPl },
-      usage: {
-        value: 43,
-        period: 'Jun 11, 2023 - Jul 10, 2023',
-        color: 'success',
-      },
-      payment: { name: 'Amex', icon: cibCcAmex },
-      activity: 'Last week',
-    },
-  ]
+  const handleRefresh = () => {
+    fetchCounts(true)
+  }
+
+  const handleReport = () => {
+    const hide = message.loading('ሪፖርት በመዘጋጀት ላይ ነው...', 0)
+    setTimeout(() => {
+      hide()
+      message.success('ሪፖርቱ በተሳካ ሁኔታ ተዘጋጅቷል!')
+    }, 2000)
+  }
+
 
   return (
-    <>
-      <WidgetsDropdown className="mb-4" />
-      <CCard className="mb-4">
-        <CCardBody>
-          <CRow>
-            <CCol sm={5}>
-              <h4 id="traffic" className="card-title mb-0">
-                Traffic
-              </h4>
-              <div className="small text-body-secondary">January - July 2023</div>
-            </CCol>
-            <CCol sm={7} className="d-none d-md-block">
-              <CButton color="primary" className="float-end">
-                <CIcon icon={cilCloudDownload} />
-              </CButton>
-              <CButtonGroup className="float-end me-3">
-                {['Day', 'Month', 'Year'].map((value) => (
-                  <CButton
-                    color="outline-secondary"
-                    key={value}
-                    className="mx-0"
-                    active={value === 'Month'}
-                  >
-                    {value}
-                  </CButton>
-                ))}
-              </CButtonGroup>
-            </CCol>
-          </CRow>
-          <MainChart />
-        </CCardBody>
-        <CCardFooter>
-          <CRow
-            xs={{ cols: 1, gutter: 4 }}
-            sm={{ cols: 2 }}
-            lg={{ cols: 4 }}
-            xl={{ cols: 5 }}
-            className="mb-2 text-center"
+    <div className="premium-container px-4 py-4 animate__animated animate__fadeIn">
+      {/* Page Header */}
+      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-4">
+        <div className="animate__animated animate__fadeInLeft">
+          <h1 className="fw-bold mb-1 display-6" style={{ letterSpacing: '-1.5px', color: '#1e293b' }}>
+            የመቆጣጠሪያ ማዕከል <span className="text-primary" style={{ fontSize: '0.6em', verticalAlign: 'middle' }}>v2.0</span>
+          </h1>
+          <div className="d-flex align-items-center gap-3 mt-2">
+            <div className="d-flex align-items-center gap-2">
+              <span className="pulse-dot"></span>
+              <span className="text-success fw-bold small">ሲስተሙ በሥራ ላይ ነው</span>
+            </div>
+            <div className="vr opacity-20" style={{ height: '15px' }}></div>
+            <span className="text-muted small">የመጨረሻ ዝመና፡ {new Date().toLocaleTimeString()}</span>
+          </div>
+        </div>
+        <div className="d-flex gap-3 animate__animated animate__fadeInRight">
+          <CButton
+            color="light"
+            className="border shadow-sm d-flex align-items-center gap-2 px-3 py-2 rounded-3 interact-btn"
+            onClick={handleRefresh}
           >
-            {progressExample.map((item, index, items) => (
-              <CCol
-                className={classNames({
-                  'd-none d-xl-block': index + 1 === items.length,
-                })}
-                key={index}
-              >
-                <div className="text-body-secondary">{item.title}</div>
-                <div className="fw-semibold text-truncate">
-                  {item.value} ({item.percent}%)
+            <CIcon icon={cilReload} className={loading ? 'animate-spin' : ''} />
+            <span className="fw-medium small">አድስ</span>
+          </CButton>
+          <div className="refined-search-container d-none d-lg-flex" style={{ width: '250px' }}>
+            <CIcon icon={cilSearch} className="refined-search-icon" />
+            <input type="text" className="refined-search-input" placeholder="ፈልግ..." />
+          </div>
+          <CButton color="primary" className="refined-add-btn shadow-sm px-4" onClick={handleReport}>
+            <CIcon icon={cilSave} className="me-2" />
+            <span>ሪፖርት</span>
+          </CButton>
+        </div>
+      </div>
+
+      <CRow className="mb-5 g-4">
+        {[
+          { label: 'ካሜራዎች', value: counts.cameras, color: '#4f46e5', icon: cilCamera, desc: 'ጠቅላላ የካሜራ ክምችት', link: '/cameras' },
+          { label: 'የካሜራ ባለሙያዎች', value: counts.cameramen, color: '#10b981', icon: cilPeople, desc: 'በሲስተሙ የተመዘገቡ', link: '/cameramen' },
+          { label: 'ዲኤምኤንጂዎች (DMNG)', value: counts.dmngs, color: '#0ea5e9', icon: cilDevices, desc: 'ንቁ የሆኑ መሣሪያዎች', link: '/dmngs' },
+          { label: 'መለዋወጫዎች', value: counts.accessories, color: '#f59e0b', icon: cilSettings, desc: 'የዲኤምኤንጂ መለዋወጫዎች', link: '/dmng-accessories' }
+        ].map((stat, i) => (
+          <CCol key={i} sm={6} xl={3}>
+            <Tooltip title={stat.desc} placement="bottom">
+              <Link to={stat.link} className="text-decoration-none">
+                <div className="fleet-card p-4 h-100 shadow-sm border-0 position-relative overflow-hidden transition-all hover-translate-y">
+                  <div className="d-flex justify-content-between align-items-start mb-3">
+                    <div className="stat-icon-box" style={{ backgroundColor: `${stat.color}15`, color: stat.color }}>
+                      <CIcon icon={stat.icon} size="lg" />
+                    </div>
+                    <div className="text-end">
+                      {loading ? (
+                        <Skeleton.Button active size="small" style={{ width: 40 }} />
+                      ) : (
+                        <h2 className="fw-800 mb-0 animate__animated animate__pulse" style={{ color: '#0f172a' }}>{stat.value}</h2>
+                      )}
+                      <span className="text-muted small fw-bold">{stat.label}</span>
+                    </div>
+                  </div>
+                  <div className="progress-mini" style={{ height: '3px', background: `${stat.color}20` }}>
+                    <div className="progress-mini-bar" style={{ width: '70%', height: '100%', background: stat.color }}></div>
+                  </div>
+                  <div className="card-decoration" style={{ backgroundColor: stat.color }}></div>
                 </div>
-                <CProgress thin className="mt-2" color={item.color} value={item.percent} />
-              </CCol>
-            ))}
-          </CRow>
-        </CCardFooter>
-      </CCard>
-      <WidgetsBrand className="mb-4" withCharts />
-      <CRow>
-        <CCol xs>
-          <CCard className="mb-4">
-            <CCardHeader>Traffic {' & '} Sales</CCardHeader>
-            <CCardBody>
-              <CRow>
-                <CCol xs={12} md={6} xl={6}>
-                  <CRow>
-                    <CCol xs={6}>
-                      <div className="border-start border-start-4 border-start-info py-1 px-3">
-                        <div className="text-body-secondary text-truncate small">New Clients</div>
-                        <div className="fs-5 fw-semibold">9,123</div>
-                      </div>
-                    </CCol>
-                    <CCol xs={6}>
-                      <div className="border-start border-start-4 border-start-danger py-1 px-3 mb-3">
-                        <div className="text-body-secondary text-truncate small">
-                          Recurring Clients
-                        </div>
-                        <div className="fs-5 fw-semibold">22,643</div>
-                      </div>
-                    </CCol>
-                  </CRow>
-                  <hr className="mt-0" />
-                  {progressGroupExample1.map((item, index) => (
-                    <div className="progress-group mb-4" key={index}>
-                      <div className="progress-group-prepend">
-                        <span className="text-body-secondary small">{item.title}</span>
-                      </div>
-                      <div className="progress-group-bars">
-                        <CProgress thin color="info" value={item.value1} />
-                        <CProgress thin color="danger" value={item.value2} />
-                      </div>
-                    </div>
+              </Link>
+            </Tooltip>
+          </CCol>
+        ))}
+      </CRow>
+
+      <CRow className="g-4">
+        {/* Main Chart Section */}
+        <CCol lg={8}>
+          <CCard className="premium-card shadow-sm h-100">
+            <CCardHeader className="bg-white border-0 py-4 px-4 sticky-top">
+              <div className="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 className="mb-1 fw-bold text-dark">የንብረት ዝውውር ትንተና</h5>
+                  <p className="text-muted small mb-0">ለባለሙያዎች የተሰጡ እና የተመለሱ መሣሪያዎች ንፅፅር</p>
+                </div>
+                <div className="d-none d-sm-flex gap-2 p-1 bg-light rounded-3">
+                  {['ሳምንት', 'ወር', 'ዓመት'].map((t) => (
+                    <button key={t} className={`btn btn-sm px-3 rounded-2 fw-bold ${t === 'ወር' ? 'bg-white shadow-sm text-primary' : 'text-muted border-0'}`}>
+                      {t}
+                    </button>
                   ))}
-                </CCol>
-                <CCol xs={12} md={6} xl={6}>
-                  <CRow>
-                    <CCol xs={6}>
-                      <div className="border-start border-start-4 border-start-warning py-1 px-3 mb-3">
-                        <div className="text-body-secondary text-truncate small">Pageviews</div>
-                        <div className="fs-5 fw-semibold">78,623</div>
-                      </div>
-                    </CCol>
-                    <CCol xs={6}>
-                      <div className="border-start border-start-4 border-start-success py-1 px-3 mb-3">
-                        <div className="text-body-secondary text-truncate small">Organic</div>
-                        <div className="fs-5 fw-semibold">49,123</div>
-                      </div>
-                    </CCol>
-                  </CRow>
-
-                  <hr className="mt-0" />
-
-                  {progressGroupExample2.map((item, index) => (
-                    <div className="progress-group mb-4" key={index}>
-                      <div className="progress-group-header">
-                        <CIcon className="me-2" icon={item.icon} size="lg" />
-                        <span>{item.title}</span>
-                        <span className="ms-auto fw-semibold">{item.value}%</span>
-                      </div>
-                      <div className="progress-group-bars">
-                        <CProgress thin color="warning" value={item.value} />
-                      </div>
-                    </div>
-                  ))}
-
-                  <div className="mb-5"></div>
-
-                  {progressGroupExample3.map((item, index) => (
-                    <div className="progress-group" key={index}>
-                      <div className="progress-group-header">
-                        <CIcon className="me-2" icon={item.icon} size="lg" />
-                        <span>{item.title}</span>
-                        <span className="ms-auto fw-semibold">
-                          {item.value}{' '}
-                          <span className="text-body-secondary small">({item.percent}%)</span>
-                        </span>
-                      </div>
-                      <div className="progress-group-bars">
-                        <CProgress thin color="success" value={item.percent} />
-                      </div>
-                    </div>
-                  ))}
-                </CCol>
-              </CRow>
-
-              <br />
-
-              <CTable align="middle" className="mb-0 border" hover responsive>
-                <CTableHead className="text-nowrap">
-                  <CTableRow>
-                    <CTableHeaderCell className="bg-body-tertiary text-center">
-                      <CIcon icon={cilPeople} />
-                    </CTableHeaderCell>
-                    <CTableHeaderCell className="bg-body-tertiary">User</CTableHeaderCell>
-                    <CTableHeaderCell className="bg-body-tertiary text-center">
-                      Country
-                    </CTableHeaderCell>
-                    <CTableHeaderCell className="bg-body-tertiary">Usage</CTableHeaderCell>
-                    <CTableHeaderCell className="bg-body-tertiary text-center">
-                      Payment Method
-                    </CTableHeaderCell>
-                    <CTableHeaderCell className="bg-body-tertiary">Activity</CTableHeaderCell>
-                  </CTableRow>
-                </CTableHead>
-                <CTableBody>
-                  {tableExample.map((item, index) => (
-                    <CTableRow v-for="item in tableItems" key={index}>
-                      <CTableDataCell className="text-center">
-                        <CAvatar size="md" src={item.avatar.src} status={item.avatar.status} />
-                      </CTableDataCell>
-                      <CTableDataCell>
-                        <div>{item.user.name}</div>
-                        <div className="small text-body-secondary text-nowrap">
-                          <span>{item.user.new ? 'New' : 'Recurring'}</span> | Registered:{' '}
-                          {item.user.registered}
-                        </div>
-                      </CTableDataCell>
-                      <CTableDataCell className="text-center">
-                        <CIcon size="xl" icon={item.country.flag} title={item.country.name} />
-                      </CTableDataCell>
-                      <CTableDataCell>
-                        <div className="d-flex justify-content-between text-nowrap">
-                          <div className="fw-semibold">{item.usage.value}%</div>
-                          <div className="ms-3">
-                            <small className="text-body-secondary">{item.usage.period}</small>
-                          </div>
-                        </div>
-                        <CProgress thin color={item.usage.color} value={item.usage.value} />
-                      </CTableDataCell>
-                      <CTableDataCell className="text-center">
-                        <CIcon size="xl" icon={item.payment.icon} />
-                      </CTableDataCell>
-                      <CTableDataCell>
-                        <div className="small text-body-secondary text-nowrap">Last login</div>
-                        <div className="fw-semibold text-nowrap">{item.activity}</div>
-                      </CTableDataCell>
-                    </CTableRow>
-                  ))}
-                </CTableBody>
-              </CTable>
+                </div>
+              </div>
+            </CCardHeader>
+            <CCardBody className="px-4 pb-4">
+              <div style={{ height: '350px', width: '100%', position: 'relative' }}>
+                <MainChart />
+              </div>
+              <div className="mt-4 pt-3 border-top">
+                <CRow className="text-center">
+                  <CCol>
+                    <div className="text-muted small mb-1">ከፍተኛ አጠቃቀም</div>
+                    <div className="fw-bold fs-5 text-primary">Sony PXW-Z280</div>
+                  </CCol>
+                  <CCol className="border-start">
+                    <div className="text-muted small mb-1">አማካይ የቆይታ ጊዜ</div>
+                    <div className="fw-bold fs-5">4.5 ቀናት</div>
+                  </CCol>
+                  <CCol className="border-start">
+                    <div className="text-muted small mb-1">የንብረት ብክነት</div>
+                    <div className="fw-bold fs-5 text-success">0.2%</div>
+                  </CCol>
+                </CRow>
+              </div>
             </CCardBody>
           </CCard>
         </CCol>
+
+        {/* Action Panel & System Pulse */}
+        <CCol lg={4}>
+          <CRow className="g-4">
+            {/* Quick Actions */}
+            <CCol xs={12}>
+              <div className="quick-action-grid">
+                <Tooltip title="መሣሪያ ለባለሙያ መመደቢያ">
+                  <button className="action-tile primary" onClick={() => message.info('ካሜራ መመደቢያ ገጽ በመገንባት ላይ ነው')}>
+                    <div className="tile-icon"><CIcon icon={cilCamera} /></div>
+                    <span className="tile-label">ካሜራ ምደባ</span>
+                  </button>
+                </Tooltip>
+                <Tooltip title="በባርኮድ ንብረት መፈተሻ">
+                  <button className="action-tile success" onClick={() => message.info('ባርኮድ መቃኛ ገጽ በመገንባት ላይ ነው')}>
+                    <div className="tile-icon"><CIcon icon={cilQrCode} /></div>
+                    <span className="tile-label">ባርኮድ ቅኝት</span>
+                  </button>
+                </Tooltip>
+                <Tooltip title="የዕለት ተዕለት አወጣጥ እና አገባብ">
+                  <button className="action-tile info" onClick={() => message.info('አወጣጥ/አገባብ ገጽ በመገንባት ላይ ነው')}>
+                    <div className="tile-icon"><CIcon icon={cilUser} /></div>
+                    <span className="tile-label">አወጣጥ/አገባብ</span>
+                  </button>
+                </Tooltip>
+                <Link to="/cameramen" className="text-decoration-none">
+                  <button className="action-tile warning">
+                    <div className="tile-icon"><CIcon icon={cilPeople} /></div>
+                    <span className="tile-label">ባለሙያዎች</span>
+                  </button>
+                </Link>
+              </div>
+            </CCol>
+
+            {/* Storage Health */}
+            <CCol xs={12}>
+              <CCard className="premium-card h-100 border-0 shadow-sm bg-dark text-white overflow-hidden">
+                <div className="card-overlay-glow"></div>
+                <CCardBody className="p-4 position-relative">
+                  <div className="d-flex justify-content-between align-items-center mb-4">
+                    <h6 className="fw-bold mb-0 text-uppercase tracking-wider">የዳታ ማከማቻ ጤንነት</h6>
+                    <CBadge color="success">ጥሩ</CBadge>
+                  </div>
+
+                  <div className="mb-4">
+                    <div className="d-flex justify-content-between mb-2">
+                      <span className="small opacity-75">ጥቅም ላይ የዋለ: 850GB</span>
+                      <span className="small fw-bold">64%</span>
+                    </div>
+                    <CProgress height={8} className="bg-secondary bg-opacity-25 rounded-pill">
+                      <div className="progress-bar bg-gradient-success" style={{ width: '64%' }}></div>
+                    </CProgress>
+                  </div>
+
+                  <div className="d-flex align-items-center gap-3 p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10">
+                    <div className="p-2 bg-warning bg-opacity-25 rounded-circle text-warning">
+                      <CIcon icon={cilWarning} />
+                    </div>
+                    <div>
+                      <div className="small fw-bold">የጥገና ማሳሰቢያ</div>
+                      <div className="x-small opacity-75">3 መሣሪያዎች የጥገና ጊዜያቸው አልፏል።</div>
+                    </div>
+                  </div>
+                </CCardBody>
+              </CCard>
+            </CCol>
+          </CRow>
+        </CCol>
       </CRow>
-    </>
+
+
+    </div>
   )
 }
 

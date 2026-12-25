@@ -1,0 +1,97 @@
+#root,
+.wrapper,
+.body,
+.body > .container-fluid,
+.body > .container-lg,
+.row > *,
+.management-modern,
+.premium-container {
+  min-width: 0;
+}
+
+.table-responsive,
+.ant-table-wrapper {
+  max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .body > .container-fluid,
+  .body > .container-lg {
+    padding-inline: 0.75rem !important;
+  }
+
+  .management-modern,
+  .premium-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive > .premium-table,
+  .table-responsive > .report-table,
+  .ant-table-wrapper table {
+    min-width: 720px;
+  }
+
+  .ant-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .search-container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .management-modern .report-toolbar,
+  .management-modern .report-action-bar,
+  .premium-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .body > .container-fluid,
+  .body > .container-lg {
+    padding-inline: 0.5rem !important;
+  }
+
+  .management-modern,
+  .premium-container {
+    padding: 0.75rem !important;
+  }
+
+  .premium-card {
+    border-radius: 16px;
+  }
+
+  .premium-header {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 1rem !important;
+  }
+
+  .action-button-group,
+  .user-actions {
+    flex-wrap: wrap;
+  }
+
+  .app-profile-menu {
+    width: min(300px, calc(100vw - 1rem));
+    max-width: calc(100vw - 1rem);
+  }
+
+  .breadcrumb {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+}

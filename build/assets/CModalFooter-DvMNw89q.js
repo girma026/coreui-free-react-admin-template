@@ -1,0 +1,1 @@
+import{_ as l,c as m,P as s}from"./index.esm-B61VWLLS.js";import{r as d,R as p}from"./index-rNLYpiXA.js";const a=d.forwardRef((e,r)=>{var{children:o,className:t}=e,c=l(e,["children","className"]);return p.createElement("div",Object.assign({className:m("modal-footer",t)},c,{ref:r}),o)});a.propTypes={children:s.node,className:s.string};a.displayName="CModalFooter";export{a as C};

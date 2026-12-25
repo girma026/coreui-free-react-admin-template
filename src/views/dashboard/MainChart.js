@@ -38,10 +38,10 @@ const MainChart = () => {
         ref={chartRef}
         style={{ height: '300px', marginTop: '40px' }}
         data={{
-          labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+          labels: ['ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ'],
           datasets: [
             {
-              label: 'My First dataset',
+              label: 'ካሜራዎች',
               backgroundColor: `rgba(${getStyle('--cui-info-rgb')}, .1)`,
               borderColor: getStyle('--cui-info'),
               pointHoverBackgroundColor: getStyle('--cui-info'),
@@ -58,7 +58,7 @@ const MainChart = () => {
               fill: true,
             },
             {
-              label: 'My Second dataset',
+              label: 'ዲኤምኤንጂ',
               backgroundColor: 'transparent',
               borderColor: getStyle('--cui-success'),
               pointHoverBackgroundColor: getStyle('--cui-success'),
@@ -74,7 +74,7 @@ const MainChart = () => {
               ],
             },
             {
-              label: 'My Third dataset',
+              label: 'ዓላማ',
               backgroundColor: 'transparent',
               borderColor: getStyle('--cui-danger'),
               pointHoverBackgroundColor: getStyle('--cui-danger'),

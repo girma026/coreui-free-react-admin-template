@@ -1,0 +1,170 @@
+// Dashboard Command Center Styles
+.fleet-card {
+    background: white;
+    border-radius: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+}
+
+.stat-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    opacity: 0.5;
+}
+
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.action-tile {
+    padding: 1.5rem;
+    border-radius: 18px;
+    border: 1px solid #f1f5f9;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+    outline: none;
+
+    .tile-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        transition: all 0.3s ease;
+    }
+
+    .tile-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #475569;
+    }
+
+    &:hover {
+        border-color: transparent;
+        transform: scale(1.02);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+        &.primary {
+            background: #eef2ff;
+
+            .tile-icon {
+                background: #4f46e5;
+                color: white;
+            }
+        }
+
+        &.success {
+            background: #ecfdf5;
+
+            .tile-icon {
+                background: #10b981;
+                color: white;
+            }
+        }
+
+        &.info {
+            background: #f0f9ff;
+
+            .tile-icon {
+                background: #0ea5e9;
+                color: white;
+            }
+        }
+
+        &.warning {
+            background: #fff7ed;
+
+            .tile-icon {
+                background: #f59e0b;
+                color: white;
+            }
+        }
+    }
+}
+
+.card-overlay-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent);
+    pointer-events: none;
+}
+
+.bg-gradient-success {
+    background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    animation: dashboardPulse 2s infinite;
+}
+
+@keyframes dashboardPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.fw-800 {
+    font-weight: 800;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+.hover-translate-y:hover {
+    transform: translateY(-8px);
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}

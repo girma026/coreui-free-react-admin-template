@@ -1,0 +1,1 @@
+import{d as s}from"./cil-camera-CNceA5kP.js";const t={getAllRoles:async()=>(await s.get("/roles")).data,getAllRoleUsers:async()=>(await s.get("/role-users")).data,createRoleUser:async e=>(await s.post("/role-users",e)).data};export{t as r};

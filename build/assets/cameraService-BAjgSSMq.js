@@ -1,0 +1,1 @@
+import{d as e}from"./cil-camera-CNceA5kP.js";const n={getAllCameras:async()=>(await e.get("/cameras")).data,getCameraById:async a=>(await e.get(`/cameras/${a}`)).data,createCamera:async a=>(await e.post("/cameras",a)).data,updateCamera:async(a,s)=>(await e.patch(`/cameras/${a}`,s)).data,deleteCamera:async a=>(await e.delete(`/cameras/${a}`)).data};export{n as c};
